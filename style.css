@@ -1,0 +1,406 @@
+@font-face {
+    font-family: 'Fonte_Cyberpunk'; 
+    src: url('assets/fonts/Cyberpunk.ttf');   
+}
+
+/* ================================================= */
+/* --- 1. ESTILOS GLOBAIS (Tags) --- */
+/* ================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FDF500;
+    color: #333;
+    line-height: 1.6;
+    margin: 0px;
+}
+
+h1 {
+    font-family: 'Fonte_Cyberpunk', sans-serif;
+    color: black;
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+h2 {
+    font-family: 'Fonte_Cyberpunk', sans-serif;
+    color: black;
+    padding-bottom: 5px;
+}
+
+p {
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  color: black;
+  font-size: large;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+
+/* ================================================= */
+/* --- 2. NAVBAR E LAYOUT PRINCIPAL --- */
+/* ================================================= */
+
+.container-principal {
+    margin: 20px;
+}
+
+.navbar {
+    background-color: #222;
+    padding: 15px 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Fonte_Cyberpunk', sans-serif;
+    font-size: 1.1em;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição base */
+}
+
+/* Efeito Glitch para TODOS os links da navbar */
+.navbar a:hover,
+.navbar .botao-destaque:hover {
+    background-color: transparent; 
+    color: #37EBF3; 
+    animation: 
+        glitch-shadow 1s infinite steps(5),
+        glitch-move 0.8s infinite steps(4);
+    transition: none; /* <-- FIX DO GLITCH */
+}
+
+/* Sobrescrita de hover APENAS para o botão de destaque */
+.navbar .botao-destaque:hover {
+    background-color: #37EBF3; 
+    color: #222;
+}
+
+/* ================================================= */
+/* --- 3. PÁGINA: INDEX (Início) --- */
+/* ================================================= */
+
+.galeria-fotos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 500px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+#foto-perfil{
+    border-radius: 30px;        
+    width: 300px;          
+    height: 300px;           
+    object-fit: cover;        
+}
+
+#foto-david{
+    border-radius: 0px;        
+    width: 200px;          
+    height: 200px;           
+    object-fit: cover;        
+}
+
+/* ================================================= */
+/* --- 4. PÁGINA: ABOUTME (Carrossel) --- */
+/* ================================================= */
+
+/* --- 4a. Layout das Colunas --- */
+
+.carousel-container {
+  display: flex;
+  flex-wrap: wrap; /* Faz as colunas quebrarem em telas pequenas */
+  justify-content: flex-start; /* Alinha à esquerda */
+  gap: 40px; /* Espaço entre as colunas */
+  padding: 20px; 
+}
+
+/* Classe genérica para TODAS as colunas */
+.carousel-column {
+  flex: 1; /* Faz as colunas dividirem o espaço */
+  min-width: 300px; /* Largura mínima antes de quebrar a linha */
+  max-width: 400px; /* Largura máxima de cada coluna */
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.carousel-title {
+  font-family: 'Fonte_Cyberpunk', sans-serif;
+  color: black;
+  text-align: center;
+  width: 100%;
+}
+
+/* --- 4b. Estrutura Base do Carrossel --- */
+
+.carousel {
+  width: 100%; /* Fará o carrossel ocupar a coluna */
+  max-width: 350px; 
+  margin: 20px 0; 
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.carousel input {
+  display: none;
+}
+
+.slides {
+  display: flex;
+  width: 300%; /* 3 slides = 300% */
+  transition: transform 0.5s ease-in-out;
+}
+
+/* --- 4c. Cards (O Slide) --- */
+
+.card {
+  width: 33.333%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column; 
+  text-decoration: none;
+  background: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.info {
+  background: #222;
+  padding: 20px;
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 130px; /* Garante uma altura mínima para o texto */
+  box-sizing: border-box;
+}
+
+.info h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-family: 'Fonte_Cyberpunk', sans-serif;
+  color: #37EBF3;
+}
+
+.info p {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: #FFFFFF;
+  font-size: large;
+}
+
+/* --- EFEITO OVERLAY AO PASSAR O MOUSE --- */
+
+.overlay-link {
+  position: absolute; /* Para cobrir a imagem */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 350px; /* Altura exata da imagem */
+  background-color: rgba(0, 0, 0, 0.7); /* Preto semi-transparente */
+  color: #37EBF3; /* Cor azul cyberpunk para o texto */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0; /* Esconde por padrão */
+  transition: opacity 0.3s ease; /* Transição suave ao aparecer */
+  z-index: 5; /* Abaixo dos controles (z-index: 10) */
+  pointer-events: none; /* Permite o clique "atravessar" */
+}
+
+.card:hover .overlay-link {
+  opacity: 1; /* Mostra o overlay no hover do card */
+}
+
+.overlay-text {
+  font-family: 'Fonte_Cyberpunk', sans-serif;
+  font-size: 1.5em;
+  text-align: center;
+  padding: 10px;
+  border: 2px solid #37EBF3; /* Borda azul neon */
+  border-radius: 5px;
+  background-color: rgba(0, 0, 0, 0.3); /* Fundo leve para o texto */
+}
+
+
+/* --- 4d. Lógica de Navegação (Inputs) --- */
+
+/* Carrossel 1 (Jogos) */
+#j-slide1:checked ~ .slides { transform: translateX(0); }
+#j-slide2:checked ~ .slides { transform: translateX(-33.333%); }
+#j-slide3:checked ~ .slides { transform: translateX(-66.666%); }
+
+/* Carrossel 2 (Artistas) */
+#a-slide1:checked ~ .slides { transform: translateX(0); }
+#a-slide2:checked ~ .slides { transform: translateX(-33.333%); }
+#a-slide3:checked ~ .slides { transform: translateX(-66.666%); }
+
+/* Carrossel 3 (Animes) */
+#an-slide1:checked ~ .slides { transform: translateX(0); }
+#an-slide2:checked ~ .slides { transform: translateX(-33.333%); }
+#an-slide3:checked ~ .slides { transform: translateX(-66.666%); }
+
+
+/* --- 4e. Controles (Setas) --- */
+
+.controls {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  top: 45%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none; 
+  z-index: 10;
+}
+
+.controls label {
+  background: rgba(0,0,0,0.4);
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 24px;
+  transition: 0.3s;
+  pointer-events: auto; 
+  color: white;
+}
+
+.controls label:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+/* Lógica para MOSTRAR os controles do slide ATIVO (Carrossel 1 - JOGOS) */
+#j-slide1:checked ~ .slides #j-card1 .controls,
+#j-slide2:checked ~ .slides #j-card2 .controls,
+#j-slide3:checked ~ .slides #j-card3 .controls {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Lógica para MOSTRAR os controles do slide ATIVO (Carrossel 2 - ARTISTAS) */
+#a-slide1:checked ~ .slides #a-card1 .controls,
+#a-slide2:checked ~ .slides #a-card2 .controls,
+#a-slide3:checked ~ .slides #a-card3 .controls {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Lógica para MOSTRAR os controles do slide ATIVO (Carrossel 3 - ANIMES) */
+#an-slide1:checked ~ .slides #an-card1 .controls,
+#an-slide2:checked ~ .slides #an-card2 .controls,
+#an-slide3:checked ~ .slides #an-card3 .controls {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* --- 4f. Controles (Pontos) --- */
+
+.navigation-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+.navigation-dots label {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.navigation-dots label:hover {
+  background: rgba(0,0,0,0.5);
+}
+
+/* Lógica para MARCAR o ponto do slide ATIVO (Carrossel 1 - JOGOS) */
+#j-slide1:checked ~ .navigation-dots label[for="j-slide1"],
+#j-slide2:checked ~ .navigation-dots label[for="j-slide2"],
+#j-slide3:checked ~ .navigation-dots label[for="j-slide3"] {
+  background: #222;
+}
+
+/* Lógica para MARCAR o ponto do slide ATIVO (Carrossel 2 - ARTISTAS) */
+#a-slide1:checked ~ .navigation-dots label[for="a-slide1"],
+#a-slide2:checked ~ .navigation-dots label[for="a-slide2"],
+#a-slide3:checked ~ .navigation-dots label[for="a-slide3"] {
+  background: #222;
+}
+
+/* Lógica para MARCAR o ponto do slide ATIVO (Carrossel 3 - ANIMES) */
+#an-slide1:checked ~ .navigation-dots label[for="an-slide1"],
+#an-slide2:checked ~ .navigation-dots label[for="an-slide2"],
+#an-slide3:checked ~ .navigation-dots label[for="an-slide3"] {
+  background: #222;
+}
+
+
+/* ================================================= */
+/* --- 5. ANIMAÇÕES (Keyframes) --- */
+/* ================================================= */
+
+@keyframes glitch-shadow {
+  0%, 100% {
+    text-shadow: -1px -1px 0 black, 1px 1px 0 #FDF500;
+  }
+  25% {
+    text-shadow: -2px 0 0 cyan, 2px 0 0 magenta;
+  }
+  50% {
+    text-shadow: 2px 0 0 cyan, -2px 0 0 magenta;
+  }
+  75% {
+    text-shadow: -1px -1px 0 black, 1px 1px 0 #FDF500;
+  }
+}
+
+@keyframes glitch-move {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2px, -2px);
+  }
+  50% {
+    transform: translate(2px, 2px);
+  }
+  75% {
+    transform: translate(0, 0);
+  }
+}
